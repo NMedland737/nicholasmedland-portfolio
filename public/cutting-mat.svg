@@ -1,14 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none" stroke="#f2f2cf">
   <defs>
-    <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
-      <path d="M0 25V0H25" stroke-opacity=".6"/>
-      <path d="M11 12.5h3m-1.5-1.5v3" stroke-width=".7" stroke-opacity=".4"/>
-    </pattern>
-    <pattern id="ruler" width="25" height="25" patternUnits="userSpaceOnUse">
-      <path d="M0 25V14M5 25v-5m5 5v-5m5 5v-5m5 5v-5" stroke-width="1.25"/>
-    </pattern>
+    <!-- Draw the markings with strokes. A failed pattern fill can cover the green mat in black. -->
+    <g id="rows">
+      <path stroke-width=".5" stroke-opacity=".6" d="
+        M25 50H475 M25 75H475 M25 100H475 M25 125H475 M25 150H475 M25 175H475
+        M25 200H475 M25 225H475 M25 250H475 M25 275H475 M25 300H475 M25 325H475
+        M25 350H475 M25 375H475 M25 400H475 M25 425H475 M25 450H475"/>
+      <!-- A short dash in each 25-unit cell becomes a cross when the rows are rotated. -->
+      <path stroke-width=".7" stroke-opacity=".4" stroke-dasharray="3 22" d="
+        M36 37.5H464 M36 62.5H464 M36 87.5H464 M36 112.5H464 M36 137.5H464 M36 162.5H464
+        M36 187.5H464 M36 212.5H464 M36 237.5H464 M36 262.5H464 M36 287.5H464 M36 312.5H464
+        M36 337.5H464 M36 362.5H464 M36 387.5H464 M36 412.5H464 M36 437.5H464 M36 462.5H464"/>
+    </g>
     <g id="edge" opacity=".88">
-      <path d="M25 0h450v25H25z" fill="url(#ruler)" stroke="none"/>
+      <path d="M25 22.5H475" stroke-width="5" stroke-dasharray="1.25 3.75" stroke-dashoffset=".625"/>
+      <path d="M25 19.5H475" stroke-width="11" stroke-dasharray="1.25 23.75" stroke-dashoffset=".625"/>
       <g font-family="monospace" font-size="10" fill="#f2f2cf" stroke="none" text-anchor="middle">
         <text x="25" y="12">0</text>
         <text x="50" y="12">1</text>
@@ -32,7 +38,9 @@
       </g>
     </g>
   </defs>
-  <rect x="25" y="25" width="450" height="450" fill="url(#grid)" stroke-opacity=".7"/>
+  <rect x="25" y="25" width="450" height="450" stroke-opacity=".7"/>
+  <use href="#rows"/>
+  <use href="#rows" transform="rotate(90 250 250)"/>
   <use href="#edge"/>
   <use href="#edge" transform="rotate(90 250 250)"/>
   <use href="#edge" transform="rotate(180 250 250)"/>

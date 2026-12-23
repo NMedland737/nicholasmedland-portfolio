@@ -46,7 +46,7 @@
   box-shadow: 0 .24rem 0 #104740, .35rem 1.3rem 1.5rem -.6rem #153c3b3b;
   transform: rotate(2.6deg);
 }
-.mat-grid { position: absolute; inset: 1%; background: url('/cutting-mat.svg') center/contain no-repeat; }
+.mat-grid { position: absolute; inset: 1%; background: url('/cutting-mat.svg?v=2') center/contain no-repeat; }
 .print {
   position: absolute;
   display: block;
