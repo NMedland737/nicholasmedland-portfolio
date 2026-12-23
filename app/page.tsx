@@ -1,7 +1,7 @@
 'use client';
 /* eslint-disable @next/next/no-img-element */
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import ModelViewer from './model-viewer';
 import Pip, { PipMini, PipWalker } from './pip';
 import SiteHeader from './site-header';
@@ -26,6 +26,7 @@ type Project = {
   tags: string[];
   challenge: string;
   learning: string;
+  credits?: ReactNode;
   media: Media[];
   previewLayout?: 'portrait';
   pipNote?: string;
@@ -36,6 +37,69 @@ type LightboxState = {
 };
 
 const projects: Project[] = [
+  {
+    id: 'shooting-gallery',
+    title: 'Infrared Shooting Gallery',
+    category: 'School',
+    year: '2026',
+    lede: 'You’ve got a minute to outscore the person next to you. There are six targets, but you’ll have to wait for the coffin to open to find the last one.',
+    description: 'I pitched the idea to my group in our embedded systems class at SFU. I designed and printed a twist-lock housing for each infrared receiver and LED ring, then adapted the mummies and jars to fit them. The wires run down the inside of the mummies’ legs.',
+    tags: ['Fusion 360', '3D Printing', 'Infrared', 'Arduino', 'BeagleY-AI'],
+    challenge: 'For a while, we had a third player. The elevator was setting off our targets. We gave each gun its own infrared code so the game could tell who hit what and ignore everything else.',
+    learning: 'Once you’ve wrapped a mummy, the last thing you want to do is unwrap it to fix a wire. I tried a snap-in mount that didn’t work out, then went back to my original twist lock and added a flexible gasket. Now I can pull the target out with a 30° turn.',
+    credits: (
+      <div className="project-credits">
+        <h4>My teammates</h4>
+        <dl>
+          <div><dt>Maximus Darby</dt><dd>Game code</dd></div>
+          <div><dt>Gursharan Brar</dt><dd>Coffin</dd></div>
+          <div><dt>Haider Mustafa</dt><dd>Helped paint the set</dd></div>
+          <div><dt>Ajay Unnikrishnan</dt><dd>Infrared gun</dd></div>
+        </dl>
+        <h4>Original models on MakerWorld</h4>
+        <dl>
+          <div><dt>@kerem67</dt><dd>Scorpion</dd></div>
+          <div><dt>@FreddyMakes</dt><dd>Canopic jars</dd></div>
+          <div><dt>@sorgioM</dt><dd>Mummy</dd></div>
+        </dl>
+        <h4>Music</h4>
+        <p><a href="https://pixabay.com/music/world-cinematic-egypt-music-387089/">Cinematic Egypt Music</a> by Tunetank on Pixabay</p>
+        <p><a href="https://freesound.org/people/humanoide9000/sounds/466133/">Victory Fanfare</a> by humanoide9000 on Freesound, mixed down to mono (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</p>
+      </div>
+    ),
+    media: [
+      { type: 'image', src: '/projects/shooting-gallery/gallery.webp', alt: 'Two wrapped mummies, three canopic jars and a gold coffin above the touchscreen scoreboard', caption: 'The finished gallery' },
+      { type: 'video', src: '/projects/shooting-gallery/demo.mp4', poster: '/projects/shooting-gallery/demo-poster.jpg', alt: 'A player hits the illuminated targets as the coffin opens', caption: 'Playing the game' },
+      { type: 'video', src: '/projects/shooting-gallery/two-player.mp4', poster: '/projects/shooting-gallery/two-player-poster.jpg', alt: 'Two players competing side by side for a full round', caption: 'Two-player round' },
+      { type: 'model', src: '/projects/shooting-gallery/target.glb', alt: 'Rotatable model of the assembled twist-lock target housing', caption: '3D target housing' },
+      { type: 'image', src: '/projects/shooting-gallery/target.webp', alt: 'Infrared receiver inside the printed gold target, with four wires coming out beneath it', caption: 'Wired target', orientation: 'portrait' },
+      { type: 'image', src: '/projects/shooting-gallery/mummy-left.webp', alt: 'Illuminated target fitted into a mummy’s chest between two jars', caption: 'Fitted into the chest', orientation: 'portrait' },
+      { type: 'image', src: '/projects/shooting-gallery/exploded.webp', alt: 'Exploded view of the housing, diffuser, LED ring, infrared receiver and socket', caption: 'Inside the target' },
+      { type: 'image', src: '/projects/shooting-gallery/controller.webp', alt: 'The Arduino Nano, trigger switch and battery inside the open infrared gun', caption: 'Inside the infrared gun' },
+      { type: 'model', src: '/projects/shooting-gallery/target-exploded.glb', alt: 'Separated parts of the target assembly in 3D, from the front bezel to the rear socket', caption: 'Exploded target' },
+      { type: 'image', src: '/projects/shooting-gallery/coffin-open.webp', alt: 'The sixth target lit up inside the open coffin', caption: 'The hidden target' },
+      { type: 'video', src: '/projects/shooting-gallery/coffin.mp4', poster: '/projects/shooting-gallery/coffin-poster.jpg', alt: 'A player aiming at the centre target as the motorized door opens and closes', caption: 'Coffin in motion' },
+      { type: 'image', src: '/projects/shooting-gallery/menu.webp', alt: 'Tomb Raider touchscreen menu with four game modes', caption: 'Choosing a game mode' },
+      { type: 'image', src: '/projects/shooting-gallery/gameplay.webp', alt: 'Countdown timer and live scores for both players', caption: 'Live scoreboard' },
+      { type: 'video', src: '/projects/shooting-gallery/round.mp4', poster: '/projects/shooting-gallery/round-poster.jpg', alt: 'Close view of the rings changing colour as different targets become active', caption: 'Target sequence' },
+      { type: 'image', src: '/projects/shooting-gallery/results.webp', alt: 'Final scores and the number of hits on each target', caption: 'Round results' },
+    ],
+  },
+  {
+    id: 'todo-printer',
+    title: 'To-Do List Printer',
+    category: 'Personal',
+    year: '2026',
+    lede: 'I can swipe away a reminder on my phone without even reading it. That’s a bit harder to do with a receipt.',
+    description: 'I made an iPhone Shortcut that sends a task to a private queue on this website. An ESP32-S3 on my desk picks it up and prints it on an Epson receipt printer. I can be halfway across town and have a little pile of things to do waiting for me when I get home.',
+    tags: ['ESP32-S3', 'C', 'USB', 'ESC/POS', 'Cloudflare Workers', 'Apple Shortcuts'],
+    challenge: 'What happens if the Wi-Fi drops after the ticket prints but before the website hears back? I gave each task an ID and had the ESP32 keep a record of what it had printed, so it wouldn’t print the same task again when it reconnected.',
+    learning: 'Sending the last byte over USB didn’t mean the printer had finished. I added a paper status check after the cut command. Now the ESP32 waits for the printer to answer before it tells the website the job is done.',
+    media: [
+      { type: 'video', src: '/projects/todo-printer/demo.mp4', poster: '/projects/todo-printer/demo-poster.jpg', alt: 'Typing a task on an iPhone and watching it print as a paper ticket', caption: 'From my phone to my desk' },
+      { type: 'image', src: '/projects/todo-printer/printer.webp', alt: 'Epson receipt printer on a desk beside a spike holding printed tasks', caption: 'The printer and my to-do pile' },
+    ],
+  },
   {
     id: 'card-shuffler',
     title: 'Automated Card Shuffler',
@@ -218,7 +282,7 @@ function ProjectCard({ project, onGallery, onMedia }: { project: Project; onGall
   return (
     <article className="project-card" id={project.id}>
       <div className={`project-media ${project.previewLayout === 'portrait' ? 'project-media-portrait' : ''}`}>
-        <div className="media-grid">
+        <div className={`media-grid${previewMedia.length === 2 ? ' media-pair' : ''}`}>
           {previewMedia.map((media, index) => (
             <figure className={`${index === 0 ? 'media-main' : 'media-small'} ${media.type === 'video' ? 'video-thumb' : ''} ${media.type === 'model' ? 'model-thumb' : ''}`} key={`${project.id}-${media.caption}`}>
               <MediaVisual media={media} compact />
@@ -241,6 +305,7 @@ function ProjectCard({ project, onGallery, onMedia }: { project: Project; onGall
         <div className="tag-block"><p>Tools &amp; skills</p><div className="tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div>
         <details><summary><span><b>01</b> The challenge</span><i>+</i></summary><p>{project.challenge}</p></details>
         <details><summary><span><b>02</b> What I learned</span><i>+</i></summary><p>{project.learning}</p></details>
+        {project.credits && <details><summary><span><b>03</b> Team &amp; credits</span><i>+</i></summary>{project.credits}</details>}
       </div>
     </article>
   );
@@ -333,9 +398,9 @@ export default function Home() {
       <footer id="contact"><div className="shell footer-grid"><div><p className="eyebrow"><span /> Thanks for looking</p><h2>Want to talk?</h2><div className="footer-pip" aria-hidden="true"><PipMini /></div></div><div><p>If you&apos;re hiring for an electronics, prototyping, or hands-on technical role, I&apos;d be happy to hear from you.</p><a href="mailto:npm3@sfu.ca">npm3@sfu.ca ↗</a><br /><a href="/resume">View my résumé →</a><br /><a href="#top">Back to top ↑</a></div></div></footer>
 
       {selectedProject && <div className="modal-backdrop" onMouseDown={(event) => { if (event.currentTarget === event.target) setSelectedProject(null); }}>
-        <section className="gallery-modal" role="dialog" aria-modal="true" aria-labelledby="gallery-title">
+        <section className={`gallery-modal${selectedProject.media.length > 8 ? ' gallery-long' : ''}`} role="dialog" aria-modal="true" aria-labelledby="gallery-title">
           <div className="modal-heading"><div><p className="eyebrow"><span /> Project gallery</p><h2 id="gallery-title">{selectedProject.title}</h2></div><button autoFocus onClick={() => setSelectedProject(null)} aria-label="Close gallery">Close <span aria-hidden="true">×</span></button></div>
-          <div className="gallery-grid">{selectedProject.media.map((media, index) => {
+          <div className={`gallery-grid${selectedProject.media.length === 2 ? ' gallery-pair' : ''}`}>{selectedProject.media.map((media, index) => {
             const isPortrait = media.orientation === 'portrait';
             const isWide = !isPortrait && (index === 0 || selectedProject.previewLayout === 'portrait');
             const galleryClass = media.type === 'model' ? 'gallery-model' : isPortrait ? 'gallery-portrait' : isWide ? 'gallery-wide' : '';
