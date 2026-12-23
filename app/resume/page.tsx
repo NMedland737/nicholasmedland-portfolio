@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
 import type { Metadata } from 'next';
 import SiteHeader from '../site-header';
+import './resume.css';
 
 export const metadata: Metadata = {
   title: 'Resume | Nicholas Medland',
@@ -18,6 +19,9 @@ export const metadata: Metadata = {
     images: [],
   },
 };
+
+// Keep the public filename stable for bookmarks. Refresh the version when the PDF changes.
+const resumeUrl = '/Nicholas-Medland-Resume.pdf?v=10385a7b';
 
 const experience = [
   {
@@ -102,23 +106,41 @@ const experience = [
 export default function ResumePage() {
   return (
     <main>
-      <SiteHeader />
+      <SiteHeader current="resume" />
       <section className="subpage-hero shell">
-        <p className="eyebrow"><span /> Experience</p>
+        <p className="eyebrow">Experience</p>
         <div className="subpage-title-row">
-          <div><h1>Work,<br /><em>so far.</em></h1><p>I&apos;ve worked in technical service, fabrication, hospitality, events, and public operations. It is not a perfectly straight line, but every job has made me better at solving problems and working with people.</p></div>
-          <a className="button button-primary download-button" href="/Nicholas-Medland-Resume.pdf" download>Download one-page résumé <span aria-hidden="true">↓</span></a>
+          <div>
+            <h1>Work, so far.</h1>
+            <p>I’ve worked in technical service, fabrication, hospitality, events, and public operations. It is not a perfectly straight line, but every job has made me better at solving problems and working with people.</p>
+          </div>
+          <a className="button download-button" href={resumeUrl} download>Download one-page résumé</a>
         </div>
       </section>
       <section className="resume-list shell">
         {experience.map((item) => (
           <article key={item.role}>
             <time>{item.dates}</time>
-            <div className="resume-entry"><h2>{item.role}</h2><p className="resume-place">{item.place}</p><p>{item.description}</p><div className="tags">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div>
+            <div className="resume-entry">
+              <h2>{item.role}</h2>
+              <p className="resume-place">{item.place}</p>
+              <p>{item.description}</p>
+              <ul className="tags" aria-label="Skills">
+                {item.tags.map((tag) => <li key={tag}>{tag}</li>)}
+              </ul>
+            </div>
           </article>
         ))}
       </section>
-      <footer className="subpage-footer"><div className="shell footer-grid"><div><p className="eyebrow"><span /> Short version</p><h2>One page.<br /><em>Everything important.</em></h2></div><div><a className="footer-download" href="/Nicholas-Medland-Resume.pdf" download>Download résumé ↓</a><br /><a href="/#work">Return to projects ←</a></div></div></footer>
+      <footer>
+        <div className="shell footer-grid">
+          <h2>Short version</h2>
+          <div>
+            <a href={resumeUrl} download>Download résumé</a>
+            <a href="/#work">Return to projects</a>
+          </div>
+        </div>
+      </footer>
     </main>
   );
 }

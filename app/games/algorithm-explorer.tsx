@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
+import Dialog from '../dialog';
 
 type Algorithm = 'strategy' | 'backtracking';
 
@@ -63,7 +64,6 @@ export default function AlgorithmExplorer() {
   const [openAlgorithm, setOpenAlgorithm] = useState<Algorithm | null>(null);
   const [strategySource, setStrategySource] = useState('');
   const [sourceError, setSourceError] = useState(false);
-  const closeButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (openAlgorithm !== 'strategy' || strategySource || sourceError) return;
@@ -82,23 +82,6 @@ export default function AlgorithmExplorer() {
     return () => { cancelled = true; };
   }, [openAlgorithm, sourceError, strategySource]);
 
-  useEffect(() => {
-    if (!openAlgorithm) return;
-    const previousFocus = document.activeElement as HTMLElement | null;
-    const previousOverflow = document.body.style.overflow;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpenAlgorithm(null);
-    };
-    document.body.style.overflow = 'hidden';
-    document.addEventListener('keydown', closeOnEscape);
-    closeButton.current?.focus();
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener('keydown', closeOnEscape);
-      previousFocus?.focus();
-    };
-  }, [openAlgorithm]);
-
   const selected = openAlgorithm ? algorithms[openAlgorithm] : null;
   const selectedCode = openAlgorithm === 'strategy'
     ? sourceError ? 'The original source file could not be loaded.' : strategySource || 'Loading the original Java file…'
@@ -107,28 +90,26 @@ export default function AlgorithmExplorer() {
   return (
     <>
       <div className="algorithm-grid">
-        {(Object.entries(algorithms) as Array<[Algorithm, typeof algorithms[Algorithm]]>).map(([key, algorithm], index) => (
+        {(Object.entries(algorithms) as Array<[Algorithm, typeof algorithms[Algorithm]]>).map(([key, algorithm]) => (
           <article className="algorithm-card" key={key}>
-            <span>{String(index + 1).padStart(2, '0')}</span>
             <h3>{algorithm.title}</h3>
             <p>{algorithm.description}</p>
-            <button type="button" onClick={() => setOpenAlgorithm(key)}>Take a look <span aria-hidden="true">↗</span></button>
+            <button type="button" onClick={() => setOpenAlgorithm(key)}>Take a look</button>
           </article>
         ))}
       </div>
 
       {selected && (
-        <div className="algorithm-modal-backdrop" role="presentation" onMouseDown={(event) => {
-          if (event.currentTarget === event.target) setOpenAlgorithm(null);
-        }}>
-          <section className="algorithm-modal" role="dialog" aria-modal="true" aria-labelledby="algorithm-modal-title">
-            <header>
-              <div><p>{openAlgorithm === 'strategy' ? 'My Code' : 'The version running here'}</p><h2 id="algorithm-modal-title">{selected.title}</h2></div>
-              <button ref={closeButton} type="button" aria-label="Close algorithm" onClick={() => setOpenAlgorithm(null)}>×</button>
-            </header>
-            <pre><code>{selectedCode}</code></pre>
-          </section>
-        </div>
+        <Dialog className="algorithm-modal" title={selected.title} onDismiss={() => setOpenAlgorithm(null)}>
+          <header>
+            <div>
+              <p>{openAlgorithm === 'strategy' ? 'My Code' : 'The version running here'}</p>
+              <h2>{selected.title}</h2>
+            </div>
+            <button className="close" aria-label="Close algorithm" onClick={() => setOpenAlgorithm(null)}>Close</button>
+          </header>
+          <pre tabIndex={0}><code>{selectedCode}</code></pre>
+        </Dialog>
       )}
     </>
   );

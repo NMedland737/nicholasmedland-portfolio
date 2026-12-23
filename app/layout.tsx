@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
+  icons: { icon: '/favicon.svg' },
   metadataBase: new URL('https://nicholasmedland.com'),
   title: 'Nicholas Medland | Electronics & Prototyping',
   description: 'Electronics, mechanical design, software, and fabrication projects by Nicholas Medland.',

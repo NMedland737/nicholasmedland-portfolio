@@ -7,7 +7,10 @@
     "node": ">=22.13.0"
   },
   "scripts": {
+    "previews": "node --experimental-strip-types scripts/prepare-previews.mjs",
+    "predev": "npm run previews",
     "dev": "vinext dev",
+    "prebuild": "npm run previews",
     "build": "vinext build",
     "start": "vinext start",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next"
@@ -31,6 +34,7 @@
     "eslint": "9.39.4",
     "eslint-config-next": "16.2.6",
     "react-server-dom-webpack": "19.2.6",
+    "sharp": "0.34.5",
     "tailwindcss": "4.2.1",
     "typescript": "5.9.3",
     "vinext": "1.0.0-beta.3",

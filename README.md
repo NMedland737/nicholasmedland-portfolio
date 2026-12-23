@@ -10,15 +10,21 @@ The site is a Vinext/React application deployed with OpenAI Sites. It contains t
 
 ## Project map
 
-- `app/page.tsx` — homepage, project information, galleries, and lightbox
+- `app/page.tsx` — introduction, featured photo links and project filters
+- `app/projects/data.ts` — project copy, media lists and credits
+- `app/projects/` — project cards, gallery and full-screen viewer
+- `app/dialog.tsx` — shared pop-up behaviour for the gallery and Sudoku source
+- `app/globals.css` — colours, fonts and shared styles. Page styles live alongside each page.
+- `scripts/prepare-previews.mjs` — media checks and responsive thumbnails, run automatically before development and builds
 - `app/resume/page.tsx` — work history and résumé download page
 - `app/games/` — playable Sudoku and the original solver viewer
 - `app/api/` — printer queue endpoints; do not change without testing both device workflows
 - `db/` and `drizzle/` — queue storage definitions and migrations
 - `public/projects/` — web-ready project photos, videos, and 3D models
+- [Design notes](docs/design-notes.md) — portfolio references, colour choices and visual checks
 - `docs/` — maintenance and backend notes
 
-`app/pip.tsx` is intentionally retained even though Pip is currently hidden. It is waiting for the physical robot design to be finalized.
+Pip is on hold until the robot design is ready. The components and styles are preserved in `app/pip.tsx` and `app/pip.css`. They stay out of the running site while Pip is hidden.
 
 ## Local setup
 

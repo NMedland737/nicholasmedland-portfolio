@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function Pip() {
   const [pressed, setPressed] = useState(false);
@@ -34,5 +34,43 @@ export function PipWalker() {
       <span className="pip-walker-foot pip-walker-foot-left" />
       <span className="pip-walker-foot pip-walker-foot-right" />
     </span>
+  );
+}
+
+export function PipRail() {
+  const [pipMessage, setPipMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    let frame = 0;
+    const updatePip = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const stops = Array.from(document.querySelectorAll<HTMLElement>('[data-pip-note]'));
+        const target = window.innerHeight * .42;
+        const closest = stops.reduce<HTMLElement | null>((best, stop) => {
+          if (!best) return stop;
+          return Math.abs(stop.getBoundingClientRect().top - target) < Math.abs(best.getBoundingClientRect().top - target) ? stop : best;
+        }, null);
+        setPipMessage(closest?.dataset.pipNote || null);
+      });
+    };
+    updatePip();
+    window.addEventListener('scroll', updatePip, { passive: true });
+    window.addEventListener('resize', updatePip);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', updatePip);
+      window.removeEventListener('resize', updatePip);
+    };
+  }, []);
+
+  return (
+    <aside className="pip-project-rail" aria-live="polite">
+      <span />
+      <div className="pip-rail-sticky">
+        <PipWalker />
+        {pipMessage && <p key={pipMessage}>{pipMessage}</p>}
+      </div>
+    </aside>
   );
 }
